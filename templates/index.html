@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Accessibility Feed</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div id="app">
+        <div id="sidebar">
+            <h1>Accessibility Feed</h1>
+            <div class="controls">
+                <select id="category-filter">
+                    <option value="">All</option>
+                    <option value="barrier">Barriers</option>
+                    <option value="solution">Solutions</option>
+                </select>
+                <input type="text" id="search" placeholder="Search titles..." />
+            </div>
+            <div id="points-list">
+                <ul id="list-items"></ul>
+            </div>
+            <div id="add-form">
+                <h3>Add a point</h3>
+                <p>Click the map to set location, then fill in details.</p>
+                <form id="new-point-form">
+                    <input type="hidden" id="new-lat" />
+                    <input type="hidden" id="new-lng" />
+                    <input type="text" id="new-title" placeholder="Title" required />
+                    <textarea id="new-description" placeholder="Description"></textarea>
+                    <select id="new-category" required>
+                        <option value="barrier">Barrier</option>
+                        <option value="solution">Solution</option>
+                    </select>
+                    <button type="submit">Add Point</button>
+                </form>
+                <div id="form-status"></div>
+            </div>
+        </div>
+        <div id="map"></div>
+    </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
+<!-- fix later -->
